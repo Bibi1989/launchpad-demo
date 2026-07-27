@@ -20,7 +20,3 @@ variable "ttl_expiration" {
   type        = string
   default     = "unset"
 }
-
-variable "project_id" {
-  type = string
-}

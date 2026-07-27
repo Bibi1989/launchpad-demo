@@ -42,6 +42,17 @@ app: {{ include "app-chart.name" . }}
 {{- end }}
 
 {{/*
+Service account name
+*/}}
+{{- define "app-chart.serviceAccountName" -}}
+{{- if .Values.serviceAccount.create }}
+{{- default (include "app-chart.fullname" .) .Values.serviceAccount.name }}
+{{- else }}
+{{- default "default" .Values.serviceAccount.name }}
+{{- end }}
+{{- end }}
+
+{{/*
 Chart label value
 */}}
 {{- define "app-chart.chart" -}}

@@ -1,8 +1,8 @@
-output "gke_cluster_endpoint" {
-  value     = google_container_cluster.gke.endpoint
+output "eks_cluster_endpoint" {
+  value     = aws_eks_cluster.main.endpoint
   sensitive = true
 }
 
-output "gke_cluster_name" {
-  value = google_container_cluster.gke.name
+output "eks_cluster_name" {
+  value = aws_eks_cluster.main.name
 }

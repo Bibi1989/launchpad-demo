@@ -1,12 +1,18 @@
-resource "google_container_cluster" "gke" {
-  name                     = "lp-${var.environment_id}-gke"
-  project                  = var.project_id
-  location                 = var.region
-  remove_default_node_pool = true
-  initial_node_count       = 1
-  network                  = var.network
+resource "aws_iam_role" "eks_cluster" {
+  name = "lp-${var.environment_id}-eks-role"
 
-  resource_labels = {
+  assume_role_policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Action    = "sts:AssumeRole"
+      Effect    = "Allow"
+      Principal = {
+        Service = "eks.amazonaws.com"
+      }
+    }]
+  })
+
+  tags = {
     EnvironmentId  = var.environment_id
     Owner          = var.owner
     CreatedBy      = var.created_by
@@ -14,21 +20,18 @@ resource "google_container_cluster" "gke" {
   }
 }
 
-resource "google_container_node_pool" "gke_primary" {
-  name       = "lp-${var.environment_id}-primary"
-  project    = var.project_id
-  location   = var.region
-  cluster    = google_container_cluster.gke.name
-  node_count = 2
+resource "aws_eks_cluster" "main" {
+  name     = "lp-${var.environment_id}-eks"
+  role_arn = aws_iam_role.eks_cluster.arn
 
-  node_config {
-    machine_type = "e2-standard-4"
+  vpc_config {
+    subnet_ids = var.subnet_ids
+  }
 
-    labels = {
-      EnvironmentId  = var.environment_id
-      Owner          = var.owner
-      CreatedBy      = var.created_by
-      TTL_Expiration = var.ttl_expiration
-    }
+  tags = {
+    EnvironmentId  = var.environment_id
+    Owner          = var.owner
+    CreatedBy      = var.created_by
+    TTL_Expiration = var.ttl_expiration
   }
 }

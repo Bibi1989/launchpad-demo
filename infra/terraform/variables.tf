@@ -21,14 +21,8 @@ variable "ttl_expiration" {
   default     = "unset"
 }
 
-variable "project_id" {
-  description = "GCP project ID"
-  type        = string
-  default     = "demo"
-}
-
 variable "region" {
-  description = "GCP region"
+  description = "AWS region"
   type        = string
-  default     = "us-central1"
+  default     = "us-east-1"
 }

@@ -21,15 +21,16 @@ variable "ttl_expiration" {
   default     = "unset"
 }
 
-variable "project_id" {
-  type = string
-}
-
 variable "region" {
   type = string
 }
 
-variable "network" {
+variable "subnet_ids" {
+  type    = list(string)
+  default = []
+}
+
+variable "public_subnet_id" {
   type    = string
-  default = "default"
+  default = null
 }
