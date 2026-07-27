@@ -1,0 +1,51 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: app-zero-trust
+  namespace: lp-demo
+  labels:
+    app: app
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: demo
+    app.kubernetes.io/managed-by: launchpad
+    launchpad.io/environment-name: demo
+    launchpad.io/managed-by: launchpad-idp
+spec:
+  podSelector:
+    matchLabels:
+      app: app
+      launchpad.io/managed-by: launchpad-idp
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+        - podSelector:
+            matchLabels:
+              app: app
+              launchpad.io/managed-by: launchpad-idp
+      ports:
+        - protocol: TCP
+          port: 80
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              launchpad.io/environment-name: demo
+      ports:
+        - protocol: TCP
+          port: 443
+        - protocol: TCP
+          port: 80

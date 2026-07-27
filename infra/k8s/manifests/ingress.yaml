@@ -1,0 +1,29 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  namespace: lp-demo
+  labels:
+    app: app
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: demo
+    app.kubernetes.io/managed-by: launchpad
+    launchpad.io/environment-name: demo
+    launchpad.io/managed-by: launchpad-idp
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: demo.launchpad.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: app
+                port:
+                  name: http

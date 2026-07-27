@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lp-demo
+  labels:
+    app.kubernetes.io/name: demo
+    launchpad.io/environment-name: demo
+    launchpad.io/managed-by: launchpad-idp
