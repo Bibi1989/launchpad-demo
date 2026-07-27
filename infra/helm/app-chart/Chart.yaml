@@ -1,0 +1,11 @@
+apiVersion: v2
+name: app-chart
+description: Launchpad application chart for demo
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - launchpad
+  - application
+maintainers:
+  - name: launchpad
