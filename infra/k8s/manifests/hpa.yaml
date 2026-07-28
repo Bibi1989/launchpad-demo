@@ -1,0 +1,32 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: app
+  namespace: lp-demo
+  labels:
+    app: app
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: demo
+    app.kubernetes.io/managed-by: launchpad
+    launchpad.io/environment-name: demo
+    launchpad.io/managed-by: launchpad-idp
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: app
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+    - type: Resource
+      resource:
+        name: memory
+        target:
+          type: Utilization
+          averageUtilization: 80

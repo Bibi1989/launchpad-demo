@@ -18,6 +18,7 @@ spec:
   policyTypes:
     - Ingress
     - Egress
+  # Default-deny ingress; only the application HTTP port is explicitly allowed.
   ingress:
     - from:
         - namespaceSelector:

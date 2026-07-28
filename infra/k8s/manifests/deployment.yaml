@@ -26,6 +26,7 @@ spec:
         launchpad.io/environment-name: demo
         launchpad.io/managed-by: launchpad-idp
     spec:
+      serviceAccountName: app
       securityContext:
         runAsNonRoot: true
         seccompProfile:
@@ -52,7 +53,7 @@ spec:
               memory: 128Mi
             limits:
               cpu: "500m"
-              memory: 256Mi
+              memory: 512Mi
           readinessProbe:
             httpGet:
               path: /

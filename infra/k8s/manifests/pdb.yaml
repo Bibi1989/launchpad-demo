@@ -1,0 +1,18 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: app
+  namespace: lp-demo
+  labels:
+    app: app
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: demo
+    app.kubernetes.io/managed-by: launchpad
+    launchpad.io/environment-name: demo
+    launchpad.io/managed-by: launchpad-idp
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: app
+      launchpad.io/managed-by: launchpad-idp
