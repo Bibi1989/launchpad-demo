@@ -26,7 +26,6 @@ spec:
         launchpad.io/environment-name: demo
         launchpad.io/managed-by: launchpad-idp
     spec:
-      serviceAccountName: app
       securityContext:
         runAsNonRoot: true
         seccompProfile:

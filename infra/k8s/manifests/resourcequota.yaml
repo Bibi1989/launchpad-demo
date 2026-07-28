@@ -8,10 +8,10 @@ metadata:
     launchpad.io/managed-by: launchpad-idp
 spec:
   hard:
-    requests.cpu: "2"
-    requests.memory: 4Gi
-    limits.cpu: "4"
-    limits.memory: 8Gi
+    requests.cpu: "500m"
+    requests.memory: "512Mi"
+    limits.cpu: "2"
+    limits.memory: "4Gi"
     pods: "20"
     services: "10"
     count/deployments.apps: "10"
