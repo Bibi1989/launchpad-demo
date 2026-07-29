@@ -1,22 +1,23 @@
+# launchpad-cost-optimization: {"spot_scheduling":{"enabled":false,"placement":"stateless_nonprod","allocation_percent":80,"provisioner":"karpenter"},"hpa":{"enabled":true,"min_replicas":1,"max_replicas":3,"target_cpu_utilization":70},"vpa":{"enabled":true},"resources":{"preset":"developer","cpu_request":"100m","cpu_limit":"250m","memory_request":"128Mi","memory_limit":"256Mi"},"idle_shutdown":{"enabled":false,"schedule":"weeknights_weekends"}}
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: app
-  namespace: lp-demo
+  namespace: lp-demo1
   labels:
     app: app
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: demo
+    app.kubernetes.io/instance: demo1
     app.kubernetes.io/managed-by: launchpad
-    launchpad.io/environment-name: demo
+    launchpad.io/environment-name: demo1
     launchpad.io/managed-by: launchpad-idp
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
     kind: Deployment
     name: app
-  minReplicas: 2
-  maxReplicas: 10
+  minReplicas: 1
+  maxReplicas: 3
   metrics:
     - type: Resource
       resource:

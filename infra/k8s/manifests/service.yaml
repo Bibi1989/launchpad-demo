@@ -2,13 +2,13 @@ apiVersion: v1
 kind: Service
 metadata:
   name: app
-  namespace: lp-demo
+  namespace: lp-demo1
   labels:
     app: app
     app.kubernetes.io/name: app
-    app.kubernetes.io/instance: demo
+    app.kubernetes.io/instance: demo1
     app.kubernetes.io/managed-by: launchpad
-    launchpad.io/environment-name: demo
+    launchpad.io/environment-name: demo1
     launchpad.io/managed-by: launchpad-idp
 spec:
   type: ClusterIP

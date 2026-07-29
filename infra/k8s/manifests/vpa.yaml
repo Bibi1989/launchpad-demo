@@ -1,0 +1,32 @@
+# launchpad-cost-optimization: {"spot_scheduling":{"enabled":false,"placement":"stateless_nonprod","allocation_percent":80,"provisioner":"karpenter"},"hpa":{"enabled":true,"min_replicas":1,"max_replicas":3,"target_cpu_utilization":70},"vpa":{"enabled":true},"resources":{"preset":"developer","cpu_request":"100m","cpu_limit":"250m","memory_request":"128Mi","memory_limit":"256Mi"},"idle_shutdown":{"enabled":false,"schedule":"weeknights_weekends"}}
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: app
+  namespace: lp-demo1
+  labels:
+    app: app
+    app.kubernetes.io/name: app
+    app.kubernetes.io/instance: demo1
+    app.kubernetes.io/managed-by: launchpad
+    launchpad.io/environment-name: demo1
+    launchpad.io/managed-by: launchpad-idp
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: app
+  updatePolicy:
+    updateMode: "Off"
+  resourcePolicy:
+    containerPolicies:
+      - containerName: app
+        minAllowed:
+          cpu: 50m
+          memory: 64Mi
+        maxAllowed:
+          cpu: "1"
+          memory: 1Gi
+        controlledResources:
+          - cpu
+          - memory
