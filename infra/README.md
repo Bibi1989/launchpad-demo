@@ -1,4 +1,4 @@
-# demo1 — Dev (kind)
+# demo2 — Dev (kind)
 
 Local Kubernetes workspace for verifying Launchpad before switching to a cloud provider.
 
